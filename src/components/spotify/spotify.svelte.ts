@@ -5,7 +5,7 @@ import type { ServerResponse } from '$lib/api/types';
 import { setCustomIconsLoader } from '@iconify/svelte';
 
 class Spotify {
-	private readonly apiRoute = 'https://api.klimson.dev/spotify/currently_playing';
+	private readonly apiRoute = 'https://api.klimson.dev/spotify/websocket';
 	private pollingInterval = 4000;
 	private progressInterval = 1000;
 	public gradient: string = $state('');
@@ -19,7 +19,7 @@ class Spotify {
 	private pollingTimer: ReturnType<typeof setTimeout> | null = null;
 	private progressTimer: ReturnType<typeof setInterval> | null = null;
 
-	constructor() {}
+	constructor() { }
 
 	private async init() {
 		await this.fetchData();
